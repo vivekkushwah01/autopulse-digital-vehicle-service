@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Portal — Digital Vehicle Service Station</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="topbar no-print">
+        <div class="container topbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">⚡</span>
+                <span class="brand-text">
+                    <strong id="brand-station-name">AutoPulse Digital Service Station</strong>
+                    <small>Digital Vehicle Service &amp; Queue Tracker</small>
+                </span>
+            </a>
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">☰ Menu</button>
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Live Queue</a>
+                <a href="index.html#services" class="nav-link">Services</a>
+                <a href="portal.html" class="nav-link active">Customer Portal</a>
+                <a href="portal.html#book-appointment" class="nav-link">Book Appointment</a>
+                <span id="nav-auth-links" class="nav-staff-group">
+                    <a href="register.html" class="nav-link">Register</a>
+                    <a href="login.html" class="nav-link nav-pill">Sign In</a>
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-wrap">
+        <div class="container">
+            <div id="flash-area" class="flash-stack no-print"></div>
+
+            <section class="page-hero">
+                <div>
+                    <h1>Customer Portal &amp; Service Queries</h1>
+                    <p>Track your live service status, send queries directly to Admin &amp; Mechanics, view service history &amp; GST invoices, or book an online slot.</p>
+                </div>
+                <div class="hero-actions">
+                    <a href="#book-appointment" class="btn btn-primary">📅 Book Appointment</a>
+                    <a href="#send-query" class="btn btn-ghost-light">💬 Send Query</a>
+                </div>
+            </section>
+
+            <!-- Role Notice (shown when signed in as Admin / Mechanic) -->
+            <section id="portal-auth-gate" class="card mb-3" style="display:none;">
+                <div class="card-header">
+                    <h2 class="card-title">🔐 Customer Portal Access</h2>
+                </div>
+                <p class="text-sm text-muted" style="margin-bottom:14px;">
+                    You are currently signed in with a staff account. The Customer Portal displays personal vehicle tracking, appointments, and queries for Customer accounts.
+                </p>
+                <div class="flex-wrap">
+                    <a href="index.html" class="btn btn-primary btn-sm">← Live Queue Board</a>
+                    <a href="admin.html" class="btn btn-outline btn-sm">Admin Dashboard</a>
+                    <a href="mechanic.html" class="btn btn-outline btn-sm">Mechanic Dashboard</a>
+                </div>
+            </section>
+
+            <!-- Logged-in Customer Portal Content -->
+            <div id="portal-main-content" style="display:none;">
+                <section class="card mb-3">
+                    <div class="flex-between">
+                        <div>
+                            <div class="flex-wrap">
+                                <h2 id="portal-cust-name" class="card-title" style="font-size:1.2rem;">Customer</h2>
+                                <span id="portal-vip-badge" class="badge badge-vip" style="display:none;">VIP Member</span>
+                            </div>
+                            <div id="portal-cust-contact" class="text-sm text-muted mt-1"></div>
+                        </div>
+                        <div id="portal-vehicle-switcher"></div>
+                    </div>
+                </section>
+
+                <!-- Live Status Spotlight -->
+                <section id="portal-live-spotlight" class="mb-3"></section>
+
+                <!-- Send Query & View Admin/Mechanic Replies -->
+                <section id="send-query" class="grid grid-2 mb-3">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">💬 Send a Query to Admin &amp; Mechanics</h2>
+                                <p class="text-xs text-muted" style="margin:2px 0 0;">Every query you send appears live on both the Admin Dashboard and Mechanic Dashboard.</p>
+                            </div>
+                        </div>
+                        <form id="portal-query-form" class="form-grid">
+                            <div class="form-grid form-grid-2">
+                                <div class="form-group">
+                                    <label for="query-category">Query Category *</label>
+                                    <select id="query-category" name="category" class="form-control" required>
+                                        <option value="General Question">General Question</option>
+                                        <option value="Service Status">Service Status</option>
+                                        <option value="Repair Issue">Repair Issue</option>
+                                        <option value="Billing & Estimate">Billing &amp; Estimate</option>
+                                        <option value="Urgent Help">Urgent Help</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="query-vehicle-id">Vehicle (optional)</label>
+                                    <select id="query-vehicle-id" name="vehicle_id" class="form-control"></select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="query-visit-id">Related Service Token (optional)</label>
+                                <select id="query-visit-id" name="visit_id" class="form-control"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="query-subject">Subject *</label>
+                                <input type="text" id="query-subject" name="subject" class="form-control" placeholder="e.g. Question about brake pad replacement or pickup time" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="query-message">Message / Query Details *</label>
+                                <textarea id="query-message" name="message" class="form-control" placeholder="Describe your question or issue for our advisor & mechanic team..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Query</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">📨 My Queries &amp; Staff Replies</h2>
+                        </div>
+                        <div id="portal-queries-list" style="max-height:430px;overflow-y:auto;"></div>
+                    </div>
+                </section>
+
+                <!-- Notifications & Appointments -->
+                <div class="grid grid-2 mb-3">
+                    <section class="card">
+                        <div class="card-header"><h2 class="card-title">🔔 Notifications &amp; Alerts</h2></div>
+                        <div id="portal-notifications-list" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;"></div>
+                    </section>
+                    <section class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">📅 Your Appointments</h2>
+                            <a href="#book-appointment" class="btn btn-primary btn-sm">+ New Booking</a>
+                        </div>
+                        <div id="portal-appointments-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+                    </section>
+                </div>
+
+                <!-- Add Vehicle Card -->
+                <section class="card mb-3">
+                    <div class="card-header"><h2 class="card-title">🚘 Register Another Vehicle</h2></div>
+                    <form id="portal-add-vehicle-form" class="form-grid form-grid-3" style="align-items:end;">
+                        <div class="form-group">
+                            <label>Plate Number *</label>
+                            <input type="text" name="plate_number" class="form-control" placeholder="e.g. MH12ZZ1122" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Vehicle Type *</label>
+                            <select name="vehicle_type" class="form-control">
+                                <option value="Hatchback / Sedan">Hatchback / Sedan</option>
+                                <option value="Two-Wheeler">Two-Wheeler</option>
+                                <option value="SUV / MPV">SUV / MPV</option>
+                                <option value="Commercial">Commercial</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Make &amp; Model *</label>
+                            <input type="text" name="make_model" class="form-control" placeholder="e.g. Tata Nexon EV" required>
+                        </div>
+                        <button type="submit" class="btn btn-dark" style="grid-column:1 / -1;">Add Vehicle to Account</button>
+                    </form>
+                </section>
+
+                <!-- Service History -->
+                <section class="card mb-3">
+                    <div class="card-header"><h2 class="card-title">📜 Service History, Parts Replaced &amp; GST Invoices</h2></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date &amp; Token</th>
+                                    <th>Service &amp; Issues</th>
+                                    <th>Mechanic &amp; Notes</th>
+                                    <th>Parts Replaced</th>
+                                    <th>Status &amp; Invoice</th>
+                                </tr>
+                            </thead>
+                            <tbody id="portal-history-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Online Appointment Booking -->
+                <section id="book-appointment" class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">📅 Book an Online Service Appointment</h2>
+                            <p class="text-xs text-muted" style="margin:2px 0 0;">Reserve a 1-hour drop-off slot. On arrival, our advisor issues your live Queue Token.</p>
+                        </div>
+                    </div>
+
+                    <form id="portal-book-form" class="form-grid form-grid-2">
+                        <div class="form-group">
+                            <label for="book-vehicle-id">Select Vehicle *</label>
+                            <select id="book-vehicle-id" name="vehicle_id" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-service">Select Service Type *</label>
+                            <select id="book-service" name="service_id" class="form-control" required></select>
+                        </div>
+
+                        <div id="book-new-vehicle-fields" class="form-grid form-grid-3" style="grid-column:1 / -1;display:none;">
+                            <div class="form-group"><label>Plate Number *</label><input type="text" name="plate_number" class="form-control" placeholder="e.g. MH12AB9999"></div>
+                            <div class="form-group"><label>Vehicle Type</label><select name="vehicle_type" class="form-control"><option value="Hatchback / Sedan">Hatchback / Sedan</option><option value="Two-Wheeler">Two-Wheeler</option><option value="SUV / MPV">SUV / MPV</option><option value="Commercial">Commercial</option></select></div>
+                            <div class="form-group"><label>Make &amp; Model *</label><input type="text" name="make_model" class="form-control" placeholder="e.g. Honda City"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appt-date">Preferred Date *</label>
+                            <input type="date" id="appt-date" name="preferred_date" class="form-control" required>
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Choose Available 1-Hour Drop-off Slot *</label>
+                            <input type="hidden" id="appt-time-slot" name="time_slot" value="">
+                            <div id="appt-slots-container" class="slots-grid"></div>
+                            <div id="appt-slot-error" class="text-xs" style="color:var(--red-600);display:none;">Please select one of the available time slots above.</div>
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="book-notes">Issues Reported / Special Instructions</label>
+                            <textarea id="book-notes" name="notes" class="form-control" placeholder="Describe any noises, warning lights, or requests..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="grid-column:1 / -1;font-size:1rem;">Confirm Online Appointment</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer no-print">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top:0;">
+                <span>&copy; 2026 AutoPulse Digital Service Station.</span>
+                <span>Plain HTML • CSS • JavaScript • Node.js</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/portal.js"></script>
+</body>
+</html>

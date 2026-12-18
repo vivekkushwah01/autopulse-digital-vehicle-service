@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanic Dashboard — Digital Vehicle Service Station</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="topbar no-print">
+        <div class="container topbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">⚡</span>
+                <span class="brand-text">
+                    <strong id="brand-station-name">AutoPulse Digital Service Station</strong>
+                    <small>Digital Vehicle Service &amp; Queue Tracker</small>
+                </span>
+            </a>
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">☰ Menu</button>
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Live Queue</a>
+                <a href="index.html#services" class="nav-link">Services</a>
+                <a href="mechanic.html" class="nav-link active">Mechanic Dashboard</a>
+                <span id="nav-auth-links" class="nav-staff-group">
+                    <a href="login.html" class="nav-link nav-pill">Sign In</a>
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-wrap">
+        <div class="container">
+            <div id="flash-area" class="flash-stack no-print"></div>
+
+            <section class="page-hero">
+                <div>
+                    <div id="mech-specialty" class="text-xs" style="text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;">Mechanic Dashboard</div>
+                    <h1 id="mech-title">Welcome, Mechanic</h1>
+                    <p>Manage assigned Digital Job Cards, log parts used, respond to customer queries, and mark vehicles ready for pickup.</p>
+                </div>
+                <div class="hero-actions">
+                    <select id="mech-availability" class="form-control" style="width:auto;min-width:155px;">
+                        <option value="available">🟢 Available</option>
+                        <option value="busy">🟡 Busy</option>
+                        <option value="off-duty">⚪ Off-Duty</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Customer Queries Section (Visible on Mechanic Dashboard) -->
+            <section class="card mb-3">
+                <div class="card-header">
+                    <div class="flex-wrap">
+                        <h2 class="card-title">💬 Customer Queries &amp; Repair Questions</h2>
+                        <span id="mech-open-queries-badge" class="badge badge-danger">0 Open</span>
+                    </div>
+                    <div class="flex-wrap">
+                        <button type="button" class="tab-btn active" data-mech-qfilter="all">All Customer Queries</button>
+                        <button type="button" class="tab-btn" data-mech-qfilter="mine">My Assigned Vehicles</button>
+                    </div>
+                </div>
+                <div id="mech-queries-host">
+                    <p class="text-sm text-muted">Loading customer queries...</p>
+                </div>
+            </section>
+
+            <!-- Assigned Digital Job Cards -->
+            <section>
+                <h2 style="margin:0 0 12px;font-size:1.2rem;">🔧 My Assigned Digital Job Cards</h2>
+                <div id="mech-jobs-host">
+                    <div class="card"><p class="text-sm text-muted">Loading assigned job cards...</p></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer no-print">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top:0;">
+                <span>&copy; 2026 AutoPulse Digital Service Station.</span>
+                <span>Plain HTML • CSS • JavaScript • Node.js</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/jobcard.js"></script>
+    <script src="assets/js/mechanic.js"></script>
+</body>
+</html>

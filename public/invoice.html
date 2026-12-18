@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Invoice — Digital Vehicle Service Station</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="topbar no-print">
+        <div class="container topbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">⚡</span>
+                <span class="brand-text">
+                    <strong id="brand-station-name">AutoPulse Digital Service Station</strong>
+                    <small>Digital Vehicle Service &amp; Queue Tracker</small>
+                </span>
+            </a>
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">☰ Menu</button>
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Live Queue</a>
+                <a href="portal.html" class="nav-link">Customer Portal</a>
+                <span id="nav-auth-links" class="nav-staff-group"></span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-wrap">
+        <div class="container">
+            <div class="flex-between mb-2 no-print" style="max-width:860px;margin:0 auto 12px;">
+                <a id="btn-inv-back" href="index.html" class="btn btn-outline">← Back</a>
+                <button type="button" onclick="window.print()" class="btn btn-primary">🖨️ Print / Save PDF</button>
+            </div>
+
+            <section id="invoice-sheet" class="card" style="max-width:860px;margin:0 auto;padding:24px;">
+                <p class="text-sm text-muted">Loading GST Tax Invoice...</p>
+            </section>
+        </div>
+    </main>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/invoice.js"></script>
+</body>
+</html>

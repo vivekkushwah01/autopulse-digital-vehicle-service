@@ -1,0 +1,17 @@
+{
+  "name": "digital-vehicle-service-station",
+  "version": "1.0.0",
+  "description": "Digital Vehicle Service Station & Queue Tracker — Plain HTML, CSS, JS, Node.js & SQLite/File DB (Zero external installs)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/verify.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "sqlite3": "^6.0.1"
+  }
+}

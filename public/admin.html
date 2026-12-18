@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Digital Vehicle Service Station</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="topbar no-print">
+        <div class="container topbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">⚡</span>
+                <span class="brand-text">
+                    <strong id="brand-station-name">AutoPulse Digital Service Station</strong>
+                    <small>Digital Vehicle Service &amp; Queue Tracker</small>
+                </span>
+            </a>
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">☰ Menu</button>
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Live Queue</a>
+                <a href="index.html#services" class="nav-link">Services</a>
+                <a href="portal.html" class="nav-link">Customer Portal</a>
+                <a href="admin.html" class="nav-link active">Admin Dashboard</a>
+                <span id="nav-auth-links" class="nav-staff-group">
+                    <a href="login.html" class="nav-link nav-pill">Sign In</a>
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-wrap">
+        <div class="container">
+            <div id="flash-area" class="flash-stack no-print"></div>
+
+            <section class="page-hero">
+                <div>
+                    <div class="text-xs" style="text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;">Admin &amp; Service Advisor Console</div>
+                    <h1>Workshop Control Center</h1>
+                    <p>Manage customer queries, check-ins, priority queues, mechanic allocations, job cards, stock alerts, and GST billing.</p>
+                </div>
+                <div class="hero-actions">
+                    <a href="index.html" class="btn btn-ghost-light">📺 Live Queue Page</a>
+                </div>
+            </section>
+
+            <section class="grid grid-4 mb-3">
+                <div class="kpi-card kpi-amber">
+                    <div class="kpi-label">Waiting in Queue</div>
+                    <div class="kpi-value" id="admin-kpi-pending">—</div>
+                    <div class="kpi-sub" id="admin-kpi-inservice">—</div>
+                </div>
+                <div class="kpi-card kpi-red">
+                    <div class="kpi-label">Open Customer Queries</div>
+                    <div class="kpi-value" id="admin-kpi-queries">—</div>
+                    <div class="kpi-sub">Sent by logged-in users</div>
+                </div>
+                <div class="kpi-card kpi-sky">
+                    <div class="kpi-label">Completed Today / Low Stock</div>
+                    <div class="kpi-value"><span id="admin-kpi-completed">—</span> / <span id="admin-kpi-lowstock" style="color:var(--red-600);">—</span></div>
+                    <div class="kpi-sub">Completed / Low-stock alerts</div>
+                </div>
+                <div class="kpi-card kpi-emerald">
+                    <div class="kpi-label">Today's Collections</div>
+                    <div class="kpi-value" id="admin-kpi-revenue">—</div>
+                    <div class="kpi-sub">18% GST billing total</div>
+                </div>
+            </section>
+
+            <nav id="admin-tabs" class="tabs-bar" aria-label="Admin sections">
+                <button type="button" class="tab-btn active" data-tab="overview">📊 Workload &amp; Queues</button>
+                <button type="button" class="tab-btn" data-tab="queries">💬 Customer Queries<span id="tab-queries-badge"></span></button>
+                <button type="button" class="tab-btn" data-tab="checkin">🚗 Check-In &amp; Register</button>
+                <button type="button" class="tab-btn" data-tab="appointments">📅 Appointments</button>
+                <button type="button" class="tab-btn" data-tab="jobcards">📋 Digital Job Cards</button>
+                <button type="button" class="tab-btn" data-tab="inventory">📦 Inventory<span id="tab-inv-badge"></span></button>
+                <button type="button" class="tab-btn" data-tab="catalog">🛠️ Service Catalog</button>
+                <button type="button" class="tab-btn" data-tab="billing">🧾 Billing &amp; GST</button>
+                <button type="button" class="tab-btn" data-tab="settings">⚙️ Gateways &amp; Staff</button>
+            </nav>
+
+            <div id="admin-tab-content">
+                <div class="card"><p class="text-sm text-muted">Loading Admin Dashboard...</p></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer no-print">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top:0;">
+                <span>&copy; 2026 AutoPulse Digital Service Station.</span>
+                <span>Plain HTML • CSS • JavaScript • Node.js</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/jobcard.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Vehicle Service Station &amp; Queue Tracker</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="topbar no-print">
+        <div class="container topbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">⚡</span>
+                <span class="brand-text">
+                    <strong id="brand-station-name">AutoPulse Digital Service Station</strong>
+                    <small>Digital Vehicle Service &amp; Queue Tracker</small>
+                </span>
+            </a>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+                ☰ Menu
+            </button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link active">Live Queue</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="portal.html" class="nav-link">Customer Portal</a>
+                <a href="portal.html#book-appointment" class="nav-link">Book Appointment</a>
+                <span id="nav-auth-links" class="nav-staff-group">
+                    <a href="register.html" class="nav-link">Register</a>
+                    <a href="login.html" class="nav-link nav-pill">Sign In</a>
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-wrap">
+        <div class="container">
+            <div id="flash-area" class="flash-stack no-print"></div>
+
+            <section class="page-hero kiosk-hide">
+                <div>
+                    <div class="flex-wrap mb-1">
+                        <span class="live-dot"></span>
+                        <span class="text-xs" style="letter-spacing:0.06em;text-transform:uppercase;color:#94a3b8;">Node.js Backend • Live Bay Queue • Customer Queries • GST Billing</span>
+                    </div>
+                    <h1>Digital Vehicle Service Station &amp; Queue Tracker</h1>
+                    <p>Book a service slot online, track your live token across washing, servicing, repairs, and diagnostics, and send queries directly to our advisors &amp; mechanics.</p>
+                </div>
+                <div class="hero-actions">
+                    <a href="portal.html#book-appointment" class="btn btn-primary">📅 Book Appointment</a>
+                    <a href="portal.html" class="btn btn-ghost-light">🚗 Customer Portal</a>
+                </div>
+            </section>
+
+            <section class="grid grid-4 mb-3 kiosk-hide">
+                <div class="card">
+                    <div class="text-xs text-muted" style="font-weight:700;text-transform:uppercase;">1. Unified Access</div>
+                    <strong style="display:block;margin:4px 0;">User, Mechanic &amp; Admin</strong>
+                    <p class="text-xs text-muted" style="margin:0;">One unified login for Customers, Mechanics, and Admin with role-based dashboards.</p>
+                </div>
+                <div class="card">
+                    <div class="text-xs text-muted" style="font-weight:700;text-transform:uppercase;">2. Priority Queues</div>
+                    <strong style="display:block;margin:4px 0;">Auto Token System</strong>
+                    <p class="text-xs text-muted" style="margin:0;">Washing, Servicing, Repairs &amp; Diagnostics queues with VIP &amp; Emergency priority.</p>
+                </div>
+                <div class="card">
+                    <div class="text-xs text-muted" style="font-weight:700;text-transform:uppercase;">3. Live Queries</div>
+                    <strong style="display:block;margin:4px 0;">Ask Staff &amp; Mechanics</strong>
+                    <p class="text-xs text-muted" style="margin:0;">Logged-in customers send service queries visible immediately on Admin &amp; Mechanic dashboards.</p>
+                </div>
+                <div class="card">
+                    <div class="text-xs text-muted" style="font-weight:700;text-transform:uppercase;">4. Workshop Billing</div>
+                    <strong style="display:block;margin:4px 0;">GST Invoices &amp; Stock</strong>
+                    <p class="text-xs text-muted" style="margin:0;">18% GST tax invoices, UPI/Cash/Card tracking, and real-time spare parts inventory.</p>
+                </div>
+            </section>
+
+            <div class="kiosk-banner">
+                <div>
+                    <div class="flex-wrap">
+                        <span class="live-dot"></span>
+                        <strong id="kiosk-station-title" style="font-size:1.25rem;">AutoPulse Digital Service Station — Live Queue Board</strong>
+                    </div>
+                    <div class="text-sm" style="color:#94a3b8;">Emergency &amp; VIP priority tokens are served ahead of standard pending queue.</div>
+                </div>
+                <div class="flex-wrap">
+                    <span id="kiosk-clock" class="token-pill">--:--:--</span>
+                    <button type="button" id="btn-exit-kiosk" class="btn btn-primary btn-sm">Exit TV Mode</button>
+                </div>
+            </div>
+
+            <section class="card mb-3 kiosk-hide">
+                <div class="card-header">
+                    <h2 class="card-title">🔍 Quick Token or Vehicle Status Check</h2>
+                    <span id="queue-last-updated" class="text-xs text-muted">Syncing live queue...</span>
+                </div>
+                <form id="quick-lookup-form" method="get" action="index.html" class="form-grid form-grid-3" style="align-items:end;">
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label for="lookup">Enter Token # (e.g., <code>S-001</code>, <code>R-001</code>, <code>W-001</code>) or Vehicle Plate (e.g., <code>MH12AB1234</code>)</label>
+                        <input type="text" id="lookup" name="lookup" class="form-control" placeholder="e.g. S-002 or MH12AB1234" required>
+                    </div>
+                    <div class="flex-wrap">
+                        <button type="submit" class="btn btn-dark" style="flex:1;">Track Status</button>
+                        <button type="button" id="btn-clear-lookup" class="btn btn-outline" style="display:none;">Clear</button>
+                    </div>
+                </form>
+                <div id="quick-lookup-result"></div>
+            </section>
+
+            <section id="live-queue-section">
+                <div class="flex-between mb-2 kiosk-hide">
+                    <div>
+                        <h2 style="margin:0;font-size:1.25rem;">📺 Live Station Queue Board</h2>
+                        <span class="text-xs text-muted">Automatically updates every 5 seconds</span>
+                    </div>
+                    <div class="flex-wrap">
+                        <button type="button" id="btn-toggle-kiosk" class="btn btn-outline btn-sm">📺 TV Display Mode</button>
+                        <button type="button" id="btn-toggle-chime" class="btn btn-outline btn-sm">🔕 Chime: OFF</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-4 mb-3">
+                    <div class="kpi-card kpi-amber">
+                        <div class="kpi-label">Waiting in Queue</div>
+                        <div class="kpi-value" id="kpi-pending">—</div>
+                        <div class="kpi-sub">Across 4 service queues</div>
+                    </div>
+                    <div class="kpi-card kpi-sky">
+                        <div class="kpi-label">In Service Now</div>
+                        <div class="kpi-value" id="kpi-inprogress">—</div>
+                        <div class="kpi-sub">Active vehicles on bays</div>
+                    </div>
+                    <div class="kpi-card kpi-emerald">
+                        <div class="kpi-label">Ready for Pickup</div>
+                        <div class="kpi-value" id="kpi-ready">—</div>
+                        <div class="kpi-sub">Completed &amp; awaiting customer</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Completed Today</div>
+                        <div class="kpi-value" id="kpi-completed">—</div>
+                        <div class="kpi-sub">Total finished visits today</div>
+                    </div>
+                </div>
+
+                <div class="tabs-bar kiosk-hide" role="tablist" aria-label="Filter queue categories">
+                    <button type="button" class="tab-btn active" data-queue-filter="ALL">All Queues (4)</button>
+                    <button type="button" class="tab-btn" data-queue-filter="Washing">W • Washing</button>
+                    <button type="button" class="tab-btn" data-queue-filter="Servicing">S • Servicing</button>
+                    <button type="button" class="tab-btn" data-queue-filter="Repairs">R • Repairs</button>
+                    <button type="button" class="tab-btn" data-queue-filter="Diagnostics">D • Diagnostics</button>
+                </div>
+
+                <div id="live-queue-board" class="grid grid-2 mb-3">
+                    <div class="card" style="grid-column:1 / -1;">
+                        <p class="text-sm text-muted" style="margin:0;">Loading live queue lanes...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="services" class="card kiosk-hide">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">🛠️ Service Catalog &amp; Standard Rates</h2>
+                        <p class="text-xs text-muted" style="margin:2px 0 0;">Transparent base labor pricing in INR (₹). 18% GST &amp; spare parts billed on actuals.</p>
+                    </div>
+                    <a href="portal.html#book-appointment" class="btn btn-primary btn-sm">Book Online →</a>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Queue</th>
+                                <th>Vehicle Type</th>
+                                <th>Est. Duration</th>
+                                <th>Base Price</th>
+                            </tr>
+                        </thead>
+                        <tbody id="public-catalog-tbody">
+                            <tr><td colspan="5" class="text-sm text-muted">Loading service catalog...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer no-print">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 id="footer-station-name" class="footer-heading">AutoPulse Digital Service Station</h3>
+                    <p style="margin:0 0 6px;">Digital Vehicle Service Station &amp; Queue Tracker — transparent vehicle check-in, live bay queues, digital job cards, customer queries, and GST invoicing.</p>
+                    <div class="text-xs">Service Hours: Daily 09:00 AM – 06:00 PM</div>
+                </div>
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Live Queue Board</a></li>
+                        <li><a href="#services">Service Catalog</a></li>
+                        <li><a href="portal.html">Customer Portal</a></li>
+                        <li><a href="portal.html#book-appointment">Book Appointment</a></li>
+                        <li><a href="portal.html#send-query">Send a Query</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-heading">Contact Station</h3>
+                    <div id="footer-station-address">Plot 42, Auto Nagar Industrial Estate, Pune - 411001</div>
+                    <div id="footer-station-phone" class="mt-1">Phone: +91 98200 11223</div>
+                    <div id="footer-station-email">Email: service@autopulsestation.in</div>
+                    <div id="footer-station-gstin" class="text-xs mt-1">GSTIN: 27AABCA1234D1Z5</div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 <span id="footer-copyright-name">AutoPulse Digital Service Station</span>. All rights reserved.</span>
+                <span>Plain HTML • CSS • JavaScript • Node.js &amp; Database</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — Digital Vehicle Service Station</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="topbar no-print">
+        <div class="container topbar-inner">
+            <a href="login.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">⚡</span>
+                <span class="brand-text">
+                    <strong id="brand-station-name">AutoPulse Digital Service Station</strong>
+                    <small>Digital Vehicle Service &amp; Queue Tracker</small>
+                </span>
+            </a>
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">☰ Menu</button>
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <span id="nav-auth-links" class="nav-staff-group">
+                    <a href="register.html" class="nav-link active">Create Account</a>
+                    <a href="login.html" class="nav-link nav-pill">Sign In</a>
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-wrap">
+        <div class="container" style="max-width:780px;">
+            <div id="flash-area" class="flash-stack no-print"></div>
+
+            <section class="page-hero">
+                <div>
+                    <h1>Create Your Account</h1>
+                    <p>Customers and Mechanics can register using their mobile number and set a password to access the website.</p>
+                </div>
+                <div class="hero-actions">
+                    <a href="login.html" class="btn btn-ghost-light">Already Registered? Sign In →</a>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📱 Register with Mobile Number &amp; Password</h2>
+                </div>
+                <form id="unified-register-form" class="form-grid form-grid-2">
+                    <div class="form-group">
+                        <label for="reg-account-type">Account Type *</label>
+                        <select id="reg-account-type" name="role" class="form-control" required>
+                            <option value="user">Customer / Vehicle Owner</option>
+                            <option value="mechanic">Mechanic</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-full-name">Full Name *</label>
+                        <input type="text" id="reg-full-name" name="full_name" class="form-control" placeholder="e.g. Sneha Joshi" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone">Mobile Number (Used as Login ID) *</label>
+                        <input type="tel" id="reg-phone" name="phone" class="form-control" placeholder="10-digit mobile number" minlength="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email Address (optional)</label>
+                        <input type="email" id="reg-email" name="email" class="form-control" placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Set Password (min 6 chars) *</label>
+                        <input type="password" id="reg-password" name="password" class="form-control" minlength="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirm-password">Confirm Password *</label>
+                        <input type="password" id="reg-confirm-password" name="confirm_password" class="form-control" minlength="6" required>
+                    </div>
+
+                    <!-- Mechanic-specific field -->
+                    <div id="reg-mechanic-fields" class="form-group" style="grid-column:1 / -1;display:none;">
+                        <label for="reg-specialty">Mechanic Specialty Queue *</label>
+                        <select id="reg-specialty" name="specialty" class="form-control">
+                            <option value="Servicing">Servicing</option>
+                            <option value="Repairs">Repairs</option>
+                            <option value="Washing">Washing</option>
+                            <option value="Diagnostics">Diagnostics</option>
+                            <option value="All">All Queues</option>
+                        </select>
+                    </div>
+
+                    <!-- Customer-specific optional vehicle fields -->
+                    <div id="reg-customer-fields" class="form-grid form-grid-2" style="grid-column:1 / -1;">
+                        <div class="form-group" style="grid-column:1 / -1;">
+                            <label for="reg-address">Address (optional)</label>
+                            <input type="text" id="reg-address" name="address" class="form-control" placeholder="Area, City">
+                        </div>
+                        <hr style="grid-column:1 / -1;border:none;border-top:1px solid var(--slate-200);width:100%;">
+                        <strong class="text-sm" style="grid-column:1 / -1;">Initial Vehicle Details (Optional)</strong>
+                        <div class="form-group">
+                            <label>Registration Plate</label>
+                            <input type="text" name="plate_number" class="form-control" placeholder="e.g. MH12XY9988">
+                        </div>
+                        <div class="form-group">
+                            <label>Vehicle Type</label>
+                            <select name="vehicle_type" class="form-control">
+                                <option value="Hatchback / Sedan">Hatchback / Sedan</option>
+                                <option value="Two-Wheeler">Two-Wheeler</option>
+                                <option value="SUV / MPV">SUV / MPV</option>
+                                <option value="Commercial">Commercial</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Make &amp; Model</label>
+                            <input type="text" name="make_model" class="form-control" placeholder="e.g. Maruti Baleno / Honda Activa">
+                        </div>
+                        <div class="form-group">
+                            <label>Color</label>
+                            <input type="text" name="color" class="form-control" placeholder="e.g. Pearl White">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="grid-column:1 / -1;font-size:1rem;">Create Account &amp; Sign In</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer no-print">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top:0;">
+                <span>&copy; 2026 AutoPulse Digital Service Station.</span>
+                <span>Express • SQLite3 • HTML • CSS • JS</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

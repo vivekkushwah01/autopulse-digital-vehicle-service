@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — Digital Vehicle Service Station</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="topbar no-print">
+        <div class="container topbar-inner">
+            <a href="login.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">⚡</span>
+                <span class="brand-text">
+                    <strong id="brand-station-name">AutoPulse Digital Service Station</strong>
+                    <small>Digital Vehicle Service &amp; Queue Tracker</small>
+                </span>
+            </a>
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">☰ Menu</button>
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <span id="nav-auth-links" class="nav-staff-group">
+                    <a href="register.html" class="nav-link">Create Account</a>
+                    <a href="login.html" class="nav-link nav-pill active">Sign In</a>
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-wrap">
+        <div class="container" style="max-width:580px;">
+            <div id="flash-area" class="flash-stack no-print"></div>
+
+            <section class="page-hero" style="margin-bottom:18px;">
+                <div>
+                    <h1>Sign In to Continue</h1>
+                    <p>Sign in with your Mobile Number (User / Mechanic) or Admin ID to access the service station website.</p>
+                </div>
+                <div class="hero-actions">
+                    <a href="register.html" class="btn btn-primary">📱 Create Account</a>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="card-title" style="font-size:1.25rem;">🔑 Unified Sign In</h2>
+                </div>
+                <form id="login-form" class="form-grid">
+                    <div class="form-group">
+                        <label for="login-identifier">Mobile Number or Admin ID *</label>
+                        <input type="text" id="login-identifier" name="identifier" class="form-control" placeholder="Enter 10-digit mobile no. or admin" autocomplete="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password *</label>
+                        <input type="password" id="login-password" name="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-dark" style="width:100%;">Sign In</button>
+                </form>
+
+                <div class="mt-3" style="border-top:1px solid var(--slate-200);padding-top:12px;">
+                    <p class="text-sm text-muted" style="margin:0;">
+                        New customer or mechanic?
+                        <a href="register.html"><strong>Create your account using your mobile number →</strong></a>
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer no-print">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top:0;">
+                <span>&copy; 2026 AutoPulse Digital Service Station.</span>
+                <span>Express • SQLite3 • HTML • CSS • JS</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>
